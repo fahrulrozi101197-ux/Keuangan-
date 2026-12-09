@@ -2,79 +2,81 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Keuangan Rumah Tangga</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RumahKu — Keuangan Rumah Tangga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <h1>💰 KEUANGAN RUMAH TANGGA</h1>
-  <p>Aplikasi Pengelola Keuangan Keluarga</p>
-</header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">R</span><span>Rumah<span class="brand-light">Ku</span><small>KEUANGAN KELUARGA</small></span></a>
+      <div class="nav-label">MENU UTAMA</div>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Ringkasan</a>
+      <a class="nav-link" href="#form-section"><span>＋</span> Tambah Transaksi</a>
+      <a class="nav-link" href="#history"><span>▤</span> Riwayat Transaksi</a>
+      <div class="sidebar-note"><div class="note-icon">✦</div><b>Keuangan lebih tertata</b><p>Catat setiap pemasukan dan pengeluaran keluarga.</p></div>
+      <div class="sidebar-footer">RumahKu <span>•</span> Versi 1.0</div>
+    </aside>
 
-<main class="container">
-  <section class="cards">
-    <article class="card"><h3>Total Pemasukan</h3><p class="income" id="totalMasuk">Rp0</p></article>
-    <article class="card"><h3>Total Pengeluaran</h3><p class="expense" id="totalKeluar">Rp0</p></article>
-    <article class="card"><h3>Sisa Saldo</h3><p class="balance" id="saldo">Rp0</p></article>
-  </section>
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div><div class="eyebrow">DASHBOARD KEUANGAN</div><h1>Ringkasan Keuangan</h1><p class="subheading">Pantau kondisi keuangan rumah tangga Anda.</p></div>
+        <div class="today-pill"><span class="live-dot"></span><span id="todayLabel">Hari ini</span></div>
+      </header>
 
-  <section class="panel">
-    <h2>➕ Tambah Transaksi</h2>
-    <form id="formTransaksi">
-      <label for="tanggal">Tanggal</label>
-      <input type="date" id="tanggal" required>
+      <section class="summary-grid">
+        <article class="summary-card income-card">
+          <div class="card-top"><span>Total Pemasukan</span><span class="summary-icon">↙</span></div>
+          <div class="amount" id="totalMasuk">Rp0</div><div class="card-caption">Akumulasi pemasukan</div>
+        </article>
+        <article class="summary-card expense-card">
+          <div class="card-top"><span>Total Pengeluaran</span><span class="summary-icon">↗</span></div>
+          <div class="amount" id="totalKeluar">Rp0</div><div class="card-caption">Akumulasi pengeluaran</div>
+        </article>
+        <article class="summary-card balance-card">
+          <div class="card-top"><span>Saldo Saat Ini</span><span class="summary-icon">◈</span></div>
+          <div class="amount" id="saldo">Rp0</div><div class="card-caption">Pemasukan dikurangi pengeluaran</div>
+        </article>
+      </section>
 
-      <label for="jenis">Jenis Transaksi</label>
-      <select id="jenis">
-        <option value="masuk">Pemasukan</option>
-        <option value="keluar">Pengeluaran</option>
-      </select>
+      <section class="content-grid">
+        <article class="panel form-panel" id="form-section">
+          <div class="panel-heading"><div><div class="eyebrow">CATAT KEUANGAN</div><h2>Tambah Transaksi</h2></div><span class="heading-icon">＋</span></div>
+          <form id="formTransaksi">
+            <label for="jenis">Jenis transaksi</label>
+            <div class="type-switch">
+              <label class="type-option selected" id="incomeOption"><input type="radio" name="jenis" value="masuk" checked><span>＋</span> Pemasukan</label>
+              <label class="type-option" id="expenseOption"><input type="radio" name="jenis" value="keluar"><span>−</span> Pengeluaran</label>
+            </div>
+            <label for="tanggal">Tanggal</label><input type="date" id="tanggal" required>
+            <label for="kategori">Kategori</label>
+            <select id="kategori" required>
+              <option value="Gaji">Gaji</option><option value="Usaha">Usaha</option><option value="Bonus">Bonus</option>
+              <option value="Makanan">Makanan</option><option value="Belanja">Belanja</option><option value="Listrik">Listrik</option>
+              <option value="Air">Air</option><option value="Pendidikan">Pendidikan</option><option value="Transportasi">Transportasi</option>
+              <option value="Kesehatan">Kesehatan</option><option value="Tabungan">Tabungan</option><option value="Lainnya">Lainnya</option>
+            </select>
+            <label for="keterangan">Keterangan</label><input type="text" id="keterangan" placeholder="Contoh: Belanja kebutuhan dapur" required maxlength="100">
+            <label for="jumlah">Jumlah (Rupiah)</label>
+            <div class="money-input"><span>Rp</span><input type="number" id="jumlah" placeholder="0" min="1" step="1" required></div>
+            <button class="primary-button" type="submit">Simpan Transaksi <span>→</span></button>
+          </form>
+        </article>
 
-      <label for="kategori">Kategori</label>
-      <select id="kategori">
-        <option>Gaji</option><option>Usaha</option><option>Bonus</option>
-        <option>Kebutuhan Dapur</option><option>Listrik dan Air</option>
-        <option>Pendidikan</option><option>Kesehatan</option>
-        <option>Transportasi</option><option>Tabungan</option>
-        <option>Sedekah</option><option>Lain-lain</option>
-      </select>
-
-      <label for="keterangan">Keterangan</label>
-      <input type="text" id="keterangan" placeholder="Contoh: Belanja bulanan" required>
-
-      <label for="jumlah">Jumlah Uang (Rp)</label>
-      <input type="number" id="jumlah" placeholder="Masukkan jumlah uang" min="1" step="1" required>
-
-      <button type="submit">SIMPAN TRANSAKSI</button>
-    </form>
-  </section>
-
-  <section class="panel">
-    <h2>📋 Riwayat Transaksi</h2>
-    <label for="filterBulan">Filter Bulan</label>
-    <input type="month" id="filterBulan">
-    <button type="button" class="secondary" id="tampilSemua">Tampilkan Semua Transaksi</button>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th><th>Aksi</th></tr></thead>
-        <tbody id="riwayat"></tbody>
-      </table>
-    </div>
-    <p id="pesanKosong" class="empty">Belum ada transaksi.</p>
-  </section>
-
-  <section class="panel">
-    <h2>📊 Laporan Keuangan</h2>
-    <div class="report">
-      <p>Total Pemasukan: <strong id="laporanMasuk">Rp0</strong></p>
-      <p>Total Pengeluaran: <strong id="laporanKeluar">Rp0</strong></p>
-      <p>Sisa Uang: <strong id="laporanSaldo">Rp0</strong></p>
-    </div>
-    <button type="button" id="ekspor">⬇ Unduh Laporan CSV (bisa dibuka di Excel)</button>
-  </section>
-  <footer>Data tersimpan di browser pada perangkat ini. Unduh laporan secara berkala sebagai cadangan.</footer>
-</main>
-<script src="js/script.js"></script>
+        <article class="panel history-panel" id="history">
+          <div class="panel-heading history-heading"><div><div class="eyebrow">AKTIVITAS TERBARU</div><h2>Riwayat Transaksi</h2></div><span class="count-badge" id="countBadge">0 transaksi</span></div>
+          <div class="filter-row"><input type="month" id="filterBulan" aria-label="Filter bulan"><button class="text-button" id="resetFilter" type="button">Lihat semua</button><button class="export-button" id="exportBtn" type="button">↓ Ekspor CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>TRANSAKSI</th><th>KATEGORI</th><th>JUMLAH</th><th></th></tr></thead><tbody id="daftarTransaksi"></tbody></table></div>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">▤</div><b>Belum ada transaksi</b><p>Mulai catat pemasukan atau pengeluaran pertama Anda.</p></div>
+          <div class="table-footer"><span id="showingLabel">Menampilkan 0 transaksi</span><span>Data tersimpan di perangkat ini</span></div>
+        </article>
+      </section>
+      <footer class="footer">Dibuat untuk membantu keluarga mengelola keuangan dengan lebih baik.</footer>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
 </body>
 </html>
