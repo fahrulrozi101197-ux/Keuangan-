@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keuangan Rumah Tangga</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>💰 KEUANGAN RUMAH TANGGA</h1>
+  <p>Aplikasi Pengelola Keuangan Keluarga</p>
+</header>
+
+<main class="container">
+  <section class="cards">
+    <article class="card"><h3>Total Pemasukan</h3><p class="income" id="totalMasuk">Rp0</p></article>
+    <article class="card"><h3>Total Pengeluaran</h3><p class="expense" id="totalKeluar">Rp0</p></article>
+    <article class="card"><h3>Sisa Saldo</h3><p class="balance" id="saldo">Rp0</p></article>
+  </section>
+
+  <section class="panel">
+    <h2>➕ Tambah Transaksi</h2>
+    <form id="formTransaksi">
+      <label for="tanggal">Tanggal</label>
+      <input type="date" id="tanggal" required>
+
+      <label for="jenis">Jenis Transaksi</label>
+      <select id="jenis">
+        <option value="masuk">Pemasukan</option>
+        <option value="keluar">Pengeluaran</option>
+      </select>
+
+      <label for="kategori">Kategori</label>
+      <select id="kategori">
+        <option>Gaji</option><option>Usaha</option><option>Bonus</option>
+        <option>Kebutuhan Dapur</option><option>Listrik dan Air</option>
+        <option>Pendidikan</option><option>Kesehatan</option>
+        <option>Transportasi</option><option>Tabungan</option>
+        <option>Sedekah</option><option>Lain-lain</option>
+      </select>
+
+      <label for="keterangan">Keterangan</label>
+      <input type="text" id="keterangan" placeholder="Contoh: Belanja bulanan" required>
+
+      <label for="jumlah">Jumlah Uang (Rp)</label>
+      <input type="number" id="jumlah" placeholder="Masukkan jumlah uang" min="1" step="1" required>
+
+      <button type="submit">SIMPAN TRANSAKSI</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>📋 Riwayat Transaksi</h2>
+    <label for="filterBulan">Filter Bulan</label>
+    <input type="month" id="filterBulan">
+    <button type="button" class="secondary" id="tampilSemua">Tampilkan Semua Transaksi</button>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+        <tbody id="riwayat"></tbody>
+      </table>
+    </div>
+    <p id="pesanKosong" class="empty">Belum ada transaksi.</p>
+  </section>
+
+  <section class="panel">
+    <h2>📊 Laporan Keuangan</h2>
+    <div class="report">
+      <p>Total Pemasukan: <strong id="laporanMasuk">Rp0</strong></p>
+      <p>Total Pengeluaran: <strong id="laporanKeluar">Rp0</strong></p>
+      <p>Sisa Uang: <strong id="laporanSaldo">Rp0</strong></p>
+    </div>
+    <button type="button" id="ekspor">⬇ Unduh Laporan CSV (bisa dibuka di Excel)</button>
+  </section>
+  <footer>Data tersimpan di browser pada perangkat ini. Unduh laporan secara berkala sebagai cadangan.</footer>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
